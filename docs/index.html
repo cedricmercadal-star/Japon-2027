@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Japon, l'appli du voyage</title>
+<meta name="claude:search" content="Application de voyage pour le Nouvel An au Japon, Tokyo puis ski à Echigo-Yuzawa : la journée en cours et la prochaine étape, les trajets pas à pas, les adresses avec Google Maps et une carte en japonais à montrer au taxi, un carnet de voyage partagé avec photos et notes, les dépenses à deux, un convertisseur yens vers francs Pacifique et les phrases utiles. Ressemble à une appli mobile de voyage, imprimable en A4.">
+<meta name="theme-color" content="#c8102e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Japon">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head><body>
+
+<header class="bar">
+  <div class="logo" aria-hidden="true"><span>日本</span></div>
+  <div class="bar-t"><b>Japon</b><span id="horloge">Tahiti · Tokyo</span></div>
+  <button class="moi" id="moi" type="button" data-imp-noprint aria-label="Qui utilise ce téléphone">?</button>
+</header>
+
+<main>
+<!-- ======== Programme ======== -->
+<section class="tab on" id="tab-programme" aria-labelledby="h-prog">
+  <div id="auj" class="auj" data-imp-noprint></div>
+  <div class="w">
+    <h2 id="h-prog">Le programme</h2>
+    <nav class="jchips" id="jchips" aria-label="Choisir un jour" data-imp-noprint></nav>
+    <div id="jours" class="jours"></div>
+  </div>
+</section>
+
+<!-- ======== Trajets ======== -->
+<section class="tab" id="tab-trajets" aria-labelledby="h-traj">
+  <div class="w">
+    <h2 id="h-traj">Les trajets pas à pas</h2>
+    <p class="lead">Chaque trajet prévu, étape par étape, lisible sans réseau une fois l'appli ouverte. Le bouton Maps recalcule l'itinéraire quand on a du réseau. La veille, vérifier les horaires du Nouvel An.</p>
+    <div id="trl" class="trajets"></div>
+  </div>
+</section>
+
+<!-- ======== Adresses ======== -->
+<section class="tab" id="tab-adresses" aria-labelledby="h-adr">
+  <div class="w">
+    <h2 id="h-adr">Les adresses</h2>
+    <div class="cherche" data-imp-noprint>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="Chercher un nom, un quartier, un jour" aria-label="Chercher une adresse" autocomplete="off">
+    </div>
+    <div class="cats" id="cats" data-imp-noprint></div>
+    <div id="lieux" class="lieux"></div>
+  </div>
+</section>
+
+<!-- ======== Carnet ======== -->
+<section class="tab" id="tab-carnet" aria-labelledby="h-car">
+  <div class="w">
+    <h2 id="h-car">Notre carnet</h2>
+    <p class="lead" id="sync">Photos et notes du voyage, jour par jour.</p>
+    <div class="compose" data-imp-noprint>
+      <div class="compose-j" id="cjour" role="group" aria-label="Jour du souvenir"></div>
+      <textarea id="note" rows="3" placeholder="Une note, un souvenir, une adresse dénichée…" aria-label="Note du jour"></textarea>
+      <div class="compose-b">
+        <label class="btn photo-b"><input id="photo" type="file" accept="image/*" multiple hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo</label>
+        <button class="btn plein" id="ajnote" type="button">Ajouter la note</button>
+      </div>
+      <p class="etatmsg" id="cmsg" role="status"></p>
+    </div>
+    <div id="car" class="carnet"></div>
+    <a class="btn rouge" id="lien-commun" href="https://claude.ai/artifact/46e4iNHfY8ci2RsyETTso6#carnet" target="_blank" rel="noopener" style="margin-top:16px">Ouvrir le carnet commun (avec réseau)</a>
+    <div class="actions" data-imp-noprint>
+      <button class="btn" id="copiecarnet" type="button">Copier le carnet en texte</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======== Outils ======== -->
+<section class="tab" id="tab-outils" aria-labelledby="h-out">
+  <div class="w">
+    <h2 id="h-out">La boîte à outils</h2>
+    <nav class="raccourcis" id="racc" aria-label="Aller à un outil" data-imp-noprint>
+      <button type="button" data-o="o-conv">Convertir</button><button type="button" data-o="o-dep">Dépenses</button><button type="button" data-o="o-phr">Phrases</button><button type="button" data-o="o-urg">Pépin</button><button type="button" data-o="o-lst">Liste</button>
+    </nav>
+    <div class="outils">
+      <article id="o-conv" class="o conv" data-imp-noprint>
+        <h3>Yens → francs Pacifique</h3>
+        <div class="conv-l"><input id="yen" type="number" inputmode="numeric" min="0" value="1000" aria-label="Montant en yens"><span>¥</span></div>
+        <p class="conv-r" id="cfp">739 CFP</p>
+        <div class="conv-p" id="convp"></div>
+        <p class="petit">Taux du budget : 1 ¥ = 0,739 CFP.</p>
+      </article>
+
+      <article id="o-dep" class="o dep">
+        <h3>Nos dépenses</h3>
+        <p class="dep-tot" id="deptot"></p>
+        <form id="depf" class="depf" data-imp-noprint>
+          <input id="dlib" placeholder="Quoi ? (ramen, taxi…)" aria-label="Dépense" autocomplete="off">
+          <div class="depf-l">
+            <input id="dmt" type="number" inputmode="numeric" min="0" placeholder="Montant" aria-label="Montant en yens"><span>¥</span>
+            <select id="dqui" aria-label="Qui a payé"></select>
+          </div>
+          <label class="depf-c"><input id="dpart" type="checkbox" checked> À partager à deux</label>
+          <button class="btn plein" type="submit">Ajouter</button>
+        </form>
+        <ul id="deps" class="deps"></ul>
+      </article>
+
+      <article id="o-phr" class="o phr">
+        <h3>Phrases utiles</h3>
+        <p class="petit" data-imp-noprint>Touchez une phrase pour l'entendre, ou pour l'afficher en grand.</p>
+        <div id="phrases" class="phrases"></div>
+      </article>
+
+      <article id="o-urg" class="o urg">
+        <h3>En cas de pépin</h3>
+        <div id="urgences"></div>
+      </article>
+
+      <article id="o-lst" class="o lst">
+        <h3>Avant et pendant</h3>
+        <p class="petit" id="avance"></p>
+        <div id="taches"></div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<nav class="tabs" aria-label="Sections de l'appli" data-imp-noprint>
+  <button data-tab="programme" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Jour</button>
+  <button data-tab="trajets"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/></svg>Trajets</button>
+  <button data-tab="adresses"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Adresses</button>
+  <button data-tab="carnet"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Carnet</button>
+  <button data-tab="outils"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Outils</button>
+</nav>
+
+<!-- Carte taxi en japonais -->
+<div class="taxi" id="taxi" hidden role="dialog" aria-modal="true" aria-label="Adresse en japonais pour le chauffeur">
+  <div class="taxi-in" id="taxic"></div>
+  <div class="taxi-b">
+    <button class="btn" id="taxison" type="button">Écouter</button>
+    <button class="btn plein" id="taxix" type="button">Fermer</button>
+  </div>
+</div>
+
+<!-- Visionneuse de photo -->
+<div class="vue" id="vue" hidden role="dialog" aria-modal="true" aria-label="Photo du carnet">
+  <img id="vueimg" alt="">
+  <p id="vuetxt"></p>
+  <div class="vue-b">
+    <button class="btn" id="vuesup" type="button">Retirer du carnet</button>
+    <button class="btn plein" id="vuex" type="button">Fermer</button>
+  </div>
+</div>
+
+<!-- Qui suis-je -->
+<div class="feuille" id="qui" hidden role="dialog" aria-modal="true" aria-labelledby="qui-t">
+  <div class="feuille-in">
+    <h3 id="qui-t">Qui tient ce téléphone ?</h3>
+    <p>Votre prénom signe vos photos, vos notes et vos dépenses dans le carnet commun.</p>
+    <input id="nom" placeholder="Votre prénom" aria-label="Votre prénom" autocomplete="given-name">
+    <div class="qui-s" id="quis"></div>
+    <button class="btn plein" id="quiok" type="button">C'est moi</button>
+  </div>
+</div>
+
+<script>window.IMP_CONFIG={titre:"Japon, l'appli du voyage",contexte:'perso',bouton:false};</script>
+<script src="imp.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#note,#yen,#dlib,#dmt,#dpart,#q').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
