@@ -66,8 +66,8 @@ const TR=[
 ['retour',8,'Le retour','Yuzawa','Narita T2','#3b3f48',[
  ['voit','09h30','Départ de l\'hôtel avant 10h','Taxi jusqu\'à la gare d\'Echigo-Yuzawa, sakés au Ponshukan.'],
  ['shink','10h15','Shinkansen Toki 314, voiture verte','Arrivée à la gare de Tokyo 11h28.'],
- ['marche','11h45','Déjeuner sans sortir des portiques','Station Restaurant The Central, Gransta, au sous-sol.'],
- ['train','13h03','Narita Express 27','Arrivée Narita T2 13h53. Billet encore à réserver.'],
+ ['marche','11h40','Déjeuner rapide sans sortir des portiques','Environ 40 min : Station Restaurant The Central, Gransta, au sous-sol. Ou un bento d\'Ekibenya Matsuri à manger à bord.'],
+ ['train','12h33','Narita Express 25, voiture verte 6, places 3A et 3B','Arrivée Narita T2 13h23. Réservé et payé (réservation E23738). Billets aux bornes vertes de la gare de Tokyo.'],
  ['avion','14h00','Enregistrement, au plus tard à 15h25','Puis détaxe. Vol TN87 à 18h25.']],
  'N\'EX raté : le suivant environ 30 min plus tard, ou le Skyliner depuis Ueno ou Nippori.','Tokyo Station','Narita Airport Terminal 2']];
 const trDe=i=>TR.filter(t=>t[1]===i);
