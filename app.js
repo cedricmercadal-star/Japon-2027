@@ -20,8 +20,8 @@ A.push(
 const ajEv=(i,e)=>{const l=J[i][5];let k=l.findIndex(x=>x[0]>e[0]);if(k<0)k=l.length;l.splice(k,0,e)};
 ajEv(2,['08h00','☕ Café, en option : dégustation au comptoir chez Fuglen Sangubashi, près de Meiji, sur réservation','op','Fuglen Sangubashi']);
 ajEv(4,['11h30','☕ Café, en option : dégustation chez Koffee Mameya Kakeru, à Kiyosumi-Shirakawa (1h45), à la place du déjeuner à Ginza, si le 4 est proposé au calendrier','op','Koffee Mameya Kakeru',KK,'Réserver']);
-ajEv(3,['07h00','☕ Café, en option : Onibus Coffee à Nakameguro, torréfaction sur place, à 10 min de l\'appartement. Ouvre à 9h (horaires du Nouvel An non publiés) : le train pour Kamakura part alors vers 10h, et Enoshima se raccourcit','op','Onibus Coffee Nakameguro',ONI,'Fiche']);
-ajEv(5,['07h00','☕ Café, en option : Onibus Coffee à Nakameguro avant de partir. Ouvre à 9h : départ pour Ueno vers 9h45, à la place du musée, Shinkansen inchangé','op','Onibus Coffee Nakameguro',ONI,'Fiche']);
+ajEv(3,['09h00','☕ Café, en option : Onibus Coffee à Nakameguro, torréfaction sur place, à 10 min de l\'appartement. Ouvre à 9h (horaires du Nouvel An non publiés) : le train pour Kamakura part alors vers 10h, et Enoshima se raccourcit','op','Onibus Coffee Nakameguro',ONI,'Fiche']);
+ajEv(5,['09h00','☕ Café, en option : Onibus Coffee à Nakameguro avant de partir. Ouvre à 9h : départ pour Ueno vers 9h45, à la place du musée, Shinkansen inchangé','op','Onibus Coffee Nakameguro',ONI,'Fiche']);
 ajEv(4,['16h15','☕ Café, en option : omakase de cafés rares chez Lonich, à Kuramae, à 5 min d\'Asakusa, avant Sensō-ji et la Skytree','op','Lonich Kuramae',LO,'Fiche']);
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
