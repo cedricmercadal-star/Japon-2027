@@ -1,5 +1,5 @@
 /* Mise en cache de l'appli pour un usage hors ligne */
-const V='japon-v3';
+const V='japon-v4';
 const F=['./','index.html','app.css','app.js','data.js','imp.js','manifest.webmanifest','icon-192.png','icon-512.png',
 'photos/d1.jpg','photos/d2.jpg','photos/d3.jpg','photos/d31.jpg','photos/d4.jpg','photos/d5.jpg','photos/d6.jpg','photos/d8.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});

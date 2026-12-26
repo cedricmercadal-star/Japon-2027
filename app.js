@@ -15,11 +15,13 @@ A.push(
  ['Torréfacteurs','Café de l\'Ambre','Kissaten de 1948 : grains vieillis des années, café au filtre en tissu. De 11h à 20h, fermé le lundi, espèces seulement','Ginza','Cafe de l\'Ambre Ginza','Le 2 ou le 3, pas le 4 (lundi)',AMB,'Tabelog','op'],
  ['Torréfacteurs','Glitch Coffee','Torréfactions claires, dégustation de deux ou trois origines au choix','Ginza ou Jimbocho','Glitch Coffee Roasters Ginza','Sans date','','','op'],
  ['Torréfacteurs','Fuglen Sangubashi','Dégustation au comptoir de deux cafés avec accords, 2 700 ¥ pour deux cafés (environ 2 000 CFP), sur réservation','Sangubashi, près de Yoyogi et de Meiji','Fuglen Sangubashi','Le 2, près de Meiji','','','op'],
- ['Torréfacteurs','Onibus Coffee','Torréfaction sur place dans une vieille maison, de 9h à 18h','Nakameguro, 10 min de l\'appartement','Onibus Coffee Nakameguro','Un matin libre',ONI,'Fiche','op'],
+ ['Torréfacteurs','Onibus Coffee','Torréfaction sur place dans une vieille maison, de 9h à 18h','Nakameguro, 10 min de l\'appartement','Onibus Coffee Nakameguro','Le matin du 3 ou du 5, en option',ONI,'Fiche','op'],
  ['Torréfacteurs','Ogawa Coffee Laboratory','On choisit grains et matériel pour préparer soi-même, atelier de torréfaction en option. Prix et dates non vérifiés','Shimokitazawa','Ogawa Coffee Laboratory Shimokitazawa','Sans date','','','op']);
 const ajEv=(i,e)=>{const l=J[i][5];let k=l.findIndex(x=>x[0]>e[0]);if(k<0)k=l.length;l.splice(k,0,e)};
 ajEv(2,['08h00','☕ Café, en option : dégustation au comptoir chez Fuglen Sangubashi, près de Meiji, sur réservation','op','Fuglen Sangubashi']);
 ajEv(4,['11h30','☕ Café, en option : dégustation chez Koffee Mameya Kakeru, à Kiyosumi-Shirakawa (1h45), à la place du déjeuner à Ginza, si le 4 est proposé au calendrier','op','Koffee Mameya Kakeru',KK,'Réserver']);
+ajEv(3,['07h00','☕ Café, en option : Onibus Coffee à Nakameguro, torréfaction sur place, à 10 min de l\'appartement. Ouvre à 9h (horaires du Nouvel An non publiés) : le train pour Kamakura part alors vers 10h, et Enoshima se raccourcit','op','Onibus Coffee Nakameguro',ONI,'Fiche']);
+ajEv(5,['07h00','☕ Café, en option : Onibus Coffee à Nakameguro avant de partir. Ouvre à 9h : départ pour Ueno vers 9h45, à la place du musée, Shinkansen inchangé','op','Onibus Coffee Nakameguro',ONI,'Fiche']);
 ajEv(4,['16h15','☕ Café, en option : omakase de cafés rares chez Lonich, à Kuramae, à 5 min d\'Asakusa, avant Sensō-ji et la Skytree','op','Lonich Kuramae',LO,'Fiche']);
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
