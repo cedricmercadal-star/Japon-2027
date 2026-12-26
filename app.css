@@ -106,7 +106,7 @@ section.tab h2{font:400 clamp(26px,5vw,36px)/1.05 var(--d);margin:22px 0 6px}
 .jours{display:flex;flex-direction:column;gap:18px}
 .jour{background:var(--surface);border-radius:22px;overflow:hidden;box-shadow:var(--ombre);scroll-margin-top:140px;break-inside:avoid}
 .jour.vu{outline:3px solid var(--rouge);outline-offset:2px}
-.jour header{position:relative;padding:16px;min-height:140px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;
+.jour header{position:relative;padding:72px 16px 16px;min-height:140px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;
  background:var(--rf) center/cover;background-image:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.65)),var(--ph,none)}
 .jour.s header{background-color:var(--nf)}.jour.v header{background-color:var(--gris)}
 .jour header .num{position:absolute;top:12px;left:14px;width:46px;height:46px;border-radius:50%;background:var(--rf);display:grid;place-items:center;

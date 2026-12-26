@@ -5,6 +5,23 @@
 {
 const {M,L,J,PH,A,CC,IC,TA,JP,XY}=window.V;
 const $=i=>document.getElementById(i);
+/* ---------- Torréfacteurs (ajout de l'appli, options non réservées) ---------- */
+const KK='https://www.tablecheck.com/en/shops/koffee-mameya-kakeru/reserve',LO='https://www.timeout.com/tokyo/restaurants/lonich',
+ AMB='https://tabelog.com/en/tokyo/A1301/A130103/13002564',ONI='https://www.timeout.com/tokyo/restaurants/onibus-coffee-nakameguro';
+CC['Torréfacteurs']='#7a4a21';
+A.push(
+ ['Torréfacteurs','Koffee Mameya Kakeru','Dégustation de cafés en plusieurs services au comptoir, dans un ancien entrepôt. Environ 1h45, de 3 500 à 7 000 ¥ par personne (2 600 à 5 200 CFP). Fermé du 28 décembre au 3 janvier au moins, réouverture le 4 incertaine : le calendrier de réservation tranche. 80 % de frais si annulation dans les 3 jours','Kiyosumi-Shirakawa','Koffee Mameya Kakeru','Le 4, si le calendrier le propose',KK,'Réserver','op'],
+ ['Torréfacteurs','Lonich','Dégustation omakase de cafés rares (Panama, Éthiopie, Yémen) : menus à 4 000, 4 500 ou 8 500 ¥ (Geisha), soit 3 000 à 6 300 CFP. Sur réservation, le lundi de 9h à 19h','Kuramae, 5 min d\'Asakusa','Lonich Kuramae','Le 4 vers 16h15, après l\'atelier',LO,'Fiche','op'],
+ ['Torréfacteurs','Café de l\'Ambre','Kissaten de 1948 : grains vieillis des années, café au filtre en tissu. De 11h à 20h, fermé le lundi, espèces seulement','Ginza','Cafe de l\'Ambre Ginza','Le 2 ou le 3, pas le 4 (lundi)',AMB,'Tabelog','op'],
+ ['Torréfacteurs','Glitch Coffee','Torréfactions claires, dégustation de deux ou trois origines au choix','Ginza ou Jimbocho','Glitch Coffee Roasters Ginza','Sans date','','','op'],
+ ['Torréfacteurs','Fuglen Sangubashi','Dégustation au comptoir de deux cafés avec accords, 2 700 ¥ pour deux cafés (environ 2 000 CFP), sur réservation','Sangubashi, près de Yoyogi et de Meiji','Fuglen Sangubashi','Le 2, près de Meiji','','','op'],
+ ['Torréfacteurs','Onibus Coffee','Torréfaction sur place dans une vieille maison, de 9h à 18h','Nakameguro, 10 min de l\'appartement','Onibus Coffee Nakameguro','Un matin libre',ONI,'Fiche','op'],
+ ['Torréfacteurs','Ogawa Coffee Laboratory','On choisit grains et matériel pour préparer soi-même, atelier de torréfaction en option. Prix et dates non vérifiés','Shimokitazawa','Ogawa Coffee Laboratory Shimokitazawa','Sans date','','','op']);
+const ajEv=(i,e)=>{const l=J[i][5];let k=l.findIndex(x=>x[0]>e[0]);if(k<0)k=l.length;l.splice(k,0,e)};
+ajEv(2,['08h00','☕ Café, en option : dégustation au comptoir chez Fuglen Sangubashi, près de Meiji, sur réservation','op','Fuglen Sangubashi']);
+ajEv(4,['11h30','☕ Café, en option : dégustation chez Koffee Mameya Kakeru, à Kiyosumi-Shirakawa (1h45), à la place du déjeuner à Ginza, si le 4 est proposé au calendrier','op','Koffee Mameya Kakeru',KK,'Réserver']);
+ajEv(4,['16h15','☕ Café, en option : omakase de cafés rares chez Lonich, à Kuramae, à 5 min d\'Asakusa, avant Sensō-ji et la Skytree','op','Lonich Kuramae',LO,'Fiche']);
+
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const fmt=n=>Math.round(n).toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g,'\u00a0');
 const cfp=y=>fmt(Math.round(y*XY/10)*10)+'\u00a0CFP';
@@ -128,8 +145,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tr]');if(b
 const CATS=['Tout',...new Set(A.map(a=>a[0]))];let cat='Tout';
 $('cats').innerHTML=CATS.map(c=>`<button type="button" style="--c:${CC[c]||'var(--ink)'}" data-cat="${esc(c)}" aria-pressed="${c==='Tout'}">${c!=='Tout'?'<i></i>':''}${esc(c)}</button>`).join('');
 const dessineLieux=()=>{const q=$('q').value.trim().toLowerCase();const r=A.filter(a=>(cat==='Tout'||a[0]===cat)&&(!q||a.slice(0,6).join(' ').toLowerCase().includes(q)));
- $('lieux').innerHTML=r.length?r.map(a=>`<article class="lieu" style="--c:${CC[a[0]]||'#888'}"><span class="cat">${esc(a[0])}${a[8]?' '+pills[a[8]]:''}</span><h3>${esc(a[1])}</h3><p>${esc(a[2])}</p><p class="ou">${esc(a[3])}</p>${a[5]?`<p class="qd">${esc(a[5])}</p>`:''}
- <div class="acts" data-imp-noprint>${bMaps(a[4])}${bJP(a[4])}${bRes(a[6],a[7])}</div></article>`).join(''):'<p class="vide">Aucune adresse ne correspond.</p>'};
+ $('lieux').innerHTML=(cat==='Torréfacteurs'?'<p class="lead" style="grid-column:1/-1;margin:0">Horaires d\'une semaine normale : ceux du Nouvel An ne sont pas encore publiés. Rien n\'est réservé.</p>':'')+(r.length?r.map(a=>`<article class="lieu" style="--c:${CC[a[0]]||'#888'}"><span class="cat">${esc(a[0])}${a[8]?' '+pills[a[8]]:''}</span><h3>${esc(a[1])}</h3><p>${esc(a[2])}</p><p class="ou">${esc(a[3])}</p>${a[5]?`<p class="qd">${esc(a[5])}</p>`:''}
+ <div class="acts" data-imp-noprint>${bMaps(a[4])}${bJP(a[4])}${bRes(a[6],a[7])}</div></article>`).join(''):'<p class="vide">Aucune adresse ne correspond.</p>')};
 dessineLieux();
 $('q').addEventListener('input',dessineLieux);
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.cat;$('cats').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));dessineLieux()});
