@@ -26,6 +26,7 @@ const JRT='https://traininfo.jreast.co.jp/train_info/e/';
 ajEv(7,['13h00','🚄 Regarder l\'état du trafic JR East, ligne Joetsu Shinkansen (en anglais). Si une suspension est annoncée pour demain, redescendre dormir à Tokyo ce soir : le vol suivant n\'est que le lundi 11','','',JRT,'Trafic JR East']);
 ajEv(8,['08h30','🚄 Avant de quitter l\'hôtel : état du trafic de la ligne Joetsu Shinkansen sur le site de JR East','','',JRT,'Trafic JR East']);
 TA.forEach(g=>g[3].forEach(x=>{if(/^Assurance voyage/.test(x[0])){x[1]='Contrat souscrit (dit le 27 décembre)';x[4]=1}}));
+ajEv(4,['07h30','🎿 À faire aujourd\'hui avant 15h (heure du Japon) : réserver en ligne la location de skis au Yuzawa Grand Hotel, pour les 5, 6 et 7. 9 000 ¥ par personne pour 3 jours au tarif client, et 10 % de remise en réservant en ligne la veille avant 15h','af','','https://yuzawagrandhotel.jp/en/winter/','Location de skis']);
 ajEv(4,['16h15','☕ Café, en option : omakase de cafés rares chez Lonich, à Kuramae, à 5 min d\'Asakusa, avant Sensō-ji et la Skytree','op','Lonich Kuramae',LO,'Fiche']);
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
