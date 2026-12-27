@@ -15,7 +15,7 @@ A.push(
  ['Torréfacteurs','Café de l\'Ambre','Kissaten de 1948 : grains vieillis des années, café au filtre en tissu. De 11h à 20h, fermé le lundi, espèces seulement','Ginza','Cafe de l\'Ambre Ginza','Le 2 ou le 3, pas le 4 (lundi)',AMB,'Tabelog','op'],
  ['Torréfacteurs','Glitch Coffee','Torréfactions claires, dégustation de deux ou trois origines au choix','Ginza ou Jimbocho','Glitch Coffee Roasters Ginza','Sans date','','','op'],
  ['Torréfacteurs','Fuglen Sangubashi','Dégustation au comptoir de deux cafés avec accords, 2 700 ¥ pour deux cafés (environ 2 000 CFP), sur réservation','Sangubashi, près de Yoyogi et de Meiji','Fuglen Sangubashi','Le 2, près de Meiji','','','op'],
- ['Torréfacteurs','Onibus Coffee','Torréfaction sur place dans une vieille maison, de 9h à 18h','Nakameguro, 10 min de l\'appartement','Onibus Coffee Nakameguro','Le matin du 5, en option, ou un autre jour',ONI,'Fiche','op'],
+ ['Torréfacteurs','Onibus Coffee','Torréfaction sur place dans une vieille maison, de 9h à 18h','Nakameguro, 10 min de l\'appartement','Onibus Coffee Nakameguro','Le 2 au matin, ou le 5, en option',ONI,'Fiche','op'],
  ['Torréfacteurs','Ogawa Coffee Laboratory','On choisit grains et matériel pour préparer soi-même, atelier de torréfaction en option. Prix et dates non vérifiés','Shimokitazawa','Ogawa Coffee Laboratory Shimokitazawa','Sans date','','','op']);
 const ajEv=(i,e)=>{const l=J[i][5];let k=l.findIndex(x=>x[0]>e[0]);if(k<0)k=l.length;l.splice(k,0,e)};
 ajEv(2,['08h00','☕ Café, en option : dégustation au comptoir chez Fuglen Sangubashi, près de Meiji, sur réservation','op','Fuglen Sangubashi']);
@@ -27,6 +27,9 @@ ajEv(7,['13h00','🚄 Regarder l\'état du trafic JR East, ligne Joetsu Shinkans
 ajEv(8,['08h30','🚄 Avant de quitter l\'hôtel : état du trafic de la ligne Joetsu Shinkansen sur le site de JR East','','',JRT,'Trafic JR East']);
 TA.forEach(g=>g[3].forEach(x=>{if(/^Assurance voyage/.test(x[0])){x[1]='Contrat souscrit (dit le 27 décembre)';x[4]=1}}));
 ajEv(4,['07h30','🎿 À faire aujourd\'hui avant 15h (heure du Japon) : réserver en ligne la location de skis au Yuzawa Grand Hotel, pour les 5, 6 et 7. 9 000 ¥ par personne pour 3 jours au tarif client, et 10 % de remise en réservant en ligne la veille avant 15h','af','','https://yuzawagrandhotel.jp/en/winter/','Location de skis']);
+ajEv(2,['09h00','☕ Café, en option : Onibus Coffee à Nakameguro, à l\'ouverture (9h d\'habitude, horaire du Nouvel An à vérifier), avant d\'aller voir l\'Empereur','op','Onibus Coffee Nakameguro',ONI,'Fiche']);
+JP['Imperial Palace Seimon Gate']=['皇居 正門（二重橋）','東京都千代田区千代田1-1'];
+{const e=J[2][5].find(x=>/^Palais impérial/.test(x[1]));if(e){const k=J[2][5].indexOf(e);J[2][5].splice(k,1);ajEv(2,['10h15','Palais impérial : le salut de l\'Empereur, seulement le 2 janvier. Entrée par la porte Seimon (Nijūbashi), de 9h30 à 14h10, sans gros sac','','Imperial Palace Seimon Gate'])}}
 ajEv(4,['16h15','☕ Café, en option : omakase de cafés rares chez Lonich, à Kuramae, à 5 min d\'Asakusa, avant Sensō-ji et la Skytree','op','Lonich Kuramae',LO,'Fiche']);
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
