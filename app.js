@@ -79,8 +79,9 @@ const TR=[
  ['train','08h00','Train direct Ōsaki → Kamakura','Environ une heure, avec la Suica.'],
  ['train','10h00','Enoden jusqu\'à Hase','Le petit train vert, quelques minutes. Le grand Bouddha à pied.'],
  ['train','14h00','Enoden le long de la mer jusqu\'à Enoshima','Puis le pont à pied jusqu\'à l\'île.'],
- ['train','17h00','Retour vers Meguro','Itinéraire à vérifier sur Maps : Enoden jusqu\'à Fujisawa, puis JR vers Ōsaki.']],
- 'Fatigués : la ligne Odakyū part de Katase-Enoshima vers Shinjuku, puis Yamanote.','Meguro Station','Kotoku-in Kamakura'],
+ ['marche','16h00','La plage de Katase-Nishihama, avant le coucher du soleil','À gauche du pont d\'Enoshima en revenant vers la côte. Soleil couché vers 16h40, derrière le Fuji par temps clair.'],
+ ['train','16h50','Retour vers Ebisu','Odakyu de Katase-Enoshima jusqu\'à Fujisawa, puis ligne Shōnan-Shinjuku directe jusqu\'à Ebisu, environ 1h15. Arrivée vers 18h05.']],
+ 'Train raté : la ligne Odakyū va aussi de Katase-Enoshima à Shinjuku, puis Yamanote.','Meguro Station','Kotoku-in Kamakura'],
 ['yuzawa',5,'La montée au ski','Meguro','Echigo-Yuzawa','#0b2f7a',[
  ['metro','08h00','Yamanote jusqu\'à Ueno, avec les valises','Environ 30 min par Shinagawa et Tokyo.'],
  ['marche','08h40','Valises à la consigne de la gare d\'Ueno','Puis le Musée national, 10 min à pied par le parc.'],
