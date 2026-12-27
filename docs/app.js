@@ -22,6 +22,11 @@ ajEv(2,['08h00','☕ Café, en option : dégustation au comptoir chez Fuglen San
 ajEv(4,['11h30','☕ Café, en option : dégustation chez Koffee Mameya Kakeru, à Kiyosumi-Shirakawa (1h45), à la place du déjeuner à Ginza, si le 4 est proposé au calendrier','op','Koffee Mameya Kakeru',KK,'Réserver']);
 ajEv(3,['09h00','☕ Café, en option : Onibus Coffee à Nakameguro, torréfaction sur place, à 10 min de l\'appartement. Ouvre à 9h (horaires du Nouvel An non publiés) : le train pour Kamakura part alors vers 10h, et Enoshima se raccourcit','op','Onibus Coffee Nakameguro',ONI,'Fiche']);
 ajEv(5,['09h00','☕ Café, en option : Onibus Coffee à Nakameguro avant de partir. Ouvre à 9h : départ pour Ueno vers 9h45, à la place du musée, Shinkansen inchangé','op','Onibus Coffee Nakameguro',ONI,'Fiche']);
+/* ---------- Trafic JR East et assurance (ajouts du 27/12) ---------- */
+const JRT='https://traininfo.jreast.co.jp/train_info/e/';
+ajEv(7,['13h00','🚄 Regarder l\'état du trafic JR East, ligne Joetsu Shinkansen (en anglais). Si une suspension est annoncée pour demain, redescendre dormir à Tokyo ce soir : le vol suivant n\'est que le lundi 11','','',JRT,'Trafic JR East']);
+ajEv(8,['08h30','🚄 Avant de quitter l\'hôtel : état du trafic de la ligne Joetsu Shinkansen sur le site de JR East','','',JRT,'Trafic JR East']);
+TA.forEach(g=>g[3].forEach(x=>{if(/^Assurance voyage/.test(x[0])){x[1]='Contrat souscrit (dit le 27 décembre)';x[4]=1}}));
 ajEv(4,['16h15','☕ Café, en option : omakase de cafés rares chez Lonich, à Kuramae, à 5 min d\'Asakusa, avant Sensō-ji et la Skytree','op','Lonich Kuramae',LO,'Fiche']);
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
@@ -179,7 +184,7 @@ $('phrases').addEventListener('contextmenu',e=>{const b=e.target.closest('[data-
 
 /* ---------- Urgences ---------- */
 const tel=(n,t,l)=>`<a href="tel:${n.replace(/[^0-9+]/g,'')}"><b>${esc(t)}</b><span>${esc(l)}</span></a>`;
-$('urgences').innerHTML=`<div class="nums">${tel('110','110','Police')}${tel('119','119','Ambulance, pompiers. Dire « English, please »')}${tel('+81503816 2787','050-3816-2787','Japan Visitor Hotline, 24 h sur 24')}${tel('+81357986000','03-5798-6000','Ambassade de France, Minami-Azabu')}</div>
+$('urgences').innerHTML=`<p style="margin:0 0 10px"><a class="mini res" href="${JRT}" target="_blank" rel="noopener">🚄 Trafic des trains JR East</a> <span class="petit">Ligne Joetsu Shinkansen pour le retour de Yuzawa : regarder le 7 après-midi.</span></p><div class="nums">${tel('110','110','Police')}${tel('119','119','Ambulance, pompiers. Dire « English, please »')}${tel('+81503816 2787','050-3816-2787','Japan Visitor Hotline, 24 h sur 24')}${tel('+81357986000','03-5798-6000','Ambassade de France, Minami-Azabu')}</div>
 <div class="cas">${[['Malade ou blessé','Appeler d\'abord l\'assistance de l\'assurance (Generali ou carte Visa) : elle trouve l\'hôpital et avance les frais.'],['Passeport perdu','Déclaration au kōban (poste de police de quartier) le plus proche, puis l\'ambassade pour un laissez-passer.'],['Shinkansen raté','Avec un billet réservé, on peut monter le même jour dans une voiture non réservée d\'un train suivant.'],['Narita Express raté le 8','Demander au guichet JR une place dans le suivant. Plan B : le Skyliner depuis Ueno ou Nippori.'],['Séisme','S\'abriter sous une table, loin des vitres, puis suivre l\'appli Safety tips.'],['Carte bancaire refusée','Les distributeurs des 7-Eleven et des bureaux de poste acceptent les cartes étrangères.']].map(c=>`<details><summary>${esc(c[0])}</summary><p>${esc(c[1])}</p></details>`).join('')}</div>`;
 
 /* ---------- Convertisseur ---------- */

@@ -237,7 +237,7 @@ section.tab h2{font:400 clamp(26px,5vw,36px)/1.05 var(--d);margin:22px 0 6px}
 .phrases svg{grid-column:2;grid-row:1/4;align-self:center;width:24px;height:24px;stroke:var(--rouge);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .nums a{display:block;text-decoration:none;color:var(--ink);background:var(--crit-bg);border-radius:14px;padding:10px 12px}
-.nums b{display:block;font:400 18px/1.15 var(--d);color:var(--crit);white-space:nowrap}
+.nums b{display:block;font:400 clamp(14px,3.9vw,18px)/1.15 var(--d);color:var(--crit);white-space:nowrap}
 .nums span{font-size:13px}
 .cas{margin-top:10px}
 .cas details{border-top:1px solid var(--line);padding:4px 0}
