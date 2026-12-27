@@ -31,8 +31,8 @@ ajEv(2,['09h00','☕ Café, en option : Onibus Coffee à Nakameguro, à l\'ouver
 JP['Imperial Palace Seimon Gate']=['皇居 正門（二重橋）','東京都千代田区千代田1-1'];
 {const e=J[2][5].find(x=>/^Palais impérial/.test(x[1]));if(e){const k=J[2][5].indexOf(e);J[2][5].splice(k,1);ajEv(2,['10h15','Palais impérial : le salut de l\'Empereur, seulement le 2 janvier. Entrée par la porte Seimon (Nijūbashi), de 9h30 à 14h10, sans gros sac','','Imperial Palace Seimon Gate'])}}
 {const e=J[3][5].find(x=>/^Hōkoku-ji/.test(x[1]));if(e){e[1]='Hōkoku-ji, en option : la forêt de bambous et un matcha. Circulation restreinte de 9h à 17h ce jour-là, c\'est le plus difficile d\'accès : priorité au Grand Bouddha, à Hase-dera et à Enoshima';e[2]='op'}}
-{const l=J[3][5],u=l.find(x=>/Ushigoro/.test(x[1]));if(u&&u[0]!=='19h45'){l.splice(l.indexOf(u),1);u[0]='19h45';ajEv(3,u)}
- if(!l.some(x=>/^Passage à l'appartement/.test(x[1])))ajEv(3,['18h20','Passage à l\'appartement de Meguro, une station après Ebisu : poser les affaires, se doucher. Repartir vers 19h25 pour Ushigoro','','Meguro Station'])}
+{const l=J[3][5],u=l.find(x=>/Ushigoro/.test(x[1]));if(u){l.splice(l.indexOf(u),1);ajEv(3,['19h45','Dîner à choisir : Ushigoro n\'a plus de table le 3, seulement le 4. Pistes : y aller le 4 et avancer le grand dîner au 3, ou le tonkatsu de Tonki, à 3 min de l\'appartement, sans réservation','af','Tonki Meguro'])}
+ if(!l.some(x=>/^Passage à l'appartement/.test(x[1])))ajEv(3,['18h20','Passage à l\'appartement de Meguro, une station après Ebisu : poser les affaires, se doucher. Repartir vers 19h25 pour le dîner','','Meguro Station'])}
 ajEv(4,['16h15','☕ Café, en option : omakase de cafés rares chez Lonich, à Kuramae, à 5 min d\'Asakusa, avant Sensō-ji et la Skytree','op','Lonich Kuramae',LO,'Fiche']);
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
