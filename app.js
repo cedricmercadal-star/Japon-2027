@@ -23,16 +23,14 @@ ajEv(4,['11h30','☕ Café, en option : dégustation chez Koffee Mameya Kakeru, 
 ajEv(5,['09h00','☕ Café, en option : Onibus Coffee à Nakameguro avant de partir. Ouvre à 9h : départ pour Ueno vers 9h45, à la place du musée, Shinkansen inchangé','op','Onibus Coffee Nakameguro',ONI,'Fiche']);
 /* ---------- Trafic JR East et assurance (ajouts du 27/12) ---------- */
 const JRT='https://traininfo.jreast.co.jp/train_info/e/';
-ajEv(7,['13h00','🚄 Regarder l\'état du trafic JR East, ligne Joetsu Shinkansen (en anglais). Si une suspension est annoncée pour demain, redescendre dormir à Tokyo ce soir : le vol suivant n\'est que le lundi 11','','',JRT,'Trafic JR East']);
-ajEv(8,['08h30','🚄 Avant de quitter l\'hôtel : état du trafic de la ligne Joetsu Shinkansen sur le site de JR East','','',JRT,'Trafic JR East']);
+if(!J[7][5].some(x=>/trafic JR East/i.test(x[1])))ajEv(7,['13h00','🚄 Regarder l\'état du trafic JR East, ligne Joetsu Shinkansen (en anglais). Si une suspension est annoncée pour demain, redescendre dormir à Tokyo ce soir : le vol suivant n\'est que le lundi 11','','',JRT,'Trafic JR East']);
+if(!J[8][5].some(x=>/trafic JR East/i.test(x[1])))ajEv(8,['08h30','🚄 Avant de quitter l\'hôtel : état du trafic de la ligne Joetsu Shinkansen sur le site de JR East','','',JRT,'Trafic JR East']);
 TA.forEach(g=>g[3].forEach(x=>{if(/^Assurance voyage/.test(x[0])){x[1]='Contrat souscrit (dit le 27 décembre)';x[4]=1}}));
-ajEv(4,['07h30','🎿 À faire aujourd\'hui avant 15h (heure du Japon) : réserver en ligne la location de skis au Yuzawa Grand Hotel, pour les 5, 6 et 7. 9 000 ¥ par personne pour 3 jours au tarif client, et 10 % de remise en réservant en ligne la veille avant 15h','af','','https://yuzawagrandhotel.jp/en/winter/','Location de skis']);
+if(!J[4][5].some(x=>/location de skis/.test(x[1])))ajEv(4,['07h30','🎿 À faire aujourd\'hui avant 15h (heure du Japon) : réserver en ligne la location de skis au Yuzawa Grand Hotel, pour les 5, 6 et 7. 9 000 ¥ par personne pour 3 jours au tarif client, et 10 % de remise en réservant en ligne la veille avant 15h','af','','https://yuzawagrandhotel.jp/en/winter/','Location de skis']);
 ajEv(2,['09h00','☕ Café, en option : Onibus Coffee à Nakameguro, à l\'ouverture (9h d\'habitude, horaire du Nouvel An à vérifier), avant d\'aller voir l\'Empereur','op','Onibus Coffee Nakameguro',ONI,'Fiche']);
 JP['Imperial Palace Seimon Gate']=['皇居 正門（二重橋）','東京都千代田区千代田1-1'];
 {const e=J[2][5].find(x=>/^Palais impérial/.test(x[1]));if(e){const k=J[2][5].indexOf(e);J[2][5].splice(k,1);ajEv(2,['10h15','Palais impérial : le salut de l\'Empereur, seulement le 2 janvier. Entrée par la porte Seimon (Nijūbashi), de 9h30 à 14h10, sans gros sac','','Imperial Palace Seimon Gate'])}}
 {const e=J[3][5].find(x=>/^Hōkoku-ji/.test(x[1]));if(e){e[1]='Hōkoku-ji, en option : la forêt de bambous et un matcha. Circulation restreinte de 9h à 17h ce jour-là, c\'est le plus difficile d\'accès : priorité au Grand Bouddha, à Hase-dera et à Enoshima';e[2]='op'}}
-{const l=J[3][5],u=l.find(x=>/Ushigoro/.test(x[1]));if(u){l.splice(l.indexOf(u),1);ajEv(3,['19h45','Dîner à choisir : Ushigoro n\'a plus de table le 3, seulement le 4. Pistes : y aller le 4 et avancer le grand dîner au 3, ou le tonkatsu de Tonki, à 3 min de l\'appartement, sans réservation','af','Tonki Meguro'])}
- if(!l.some(x=>/^Passage à l'appartement/.test(x[1])))ajEv(3,['18h20','Passage à l\'appartement de Meguro, une station après Ebisu : poser les affaires, se doucher. Repartir vers 19h25 pour le dîner','','Meguro Station'])}
 ajEv(4,['16h15','☕ Café, en option : omakase de cafés rares chez Lonich, à Kuramae, à 5 min d\'Asakusa, avant Sensō-ji et la Skytree','op','Lonich Kuramae',LO,'Fiche']);
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
