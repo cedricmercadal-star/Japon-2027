@@ -30,6 +30,7 @@ ajEv(4,['07h30','🎿 À faire aujourd\'hui avant 15h (heure du Japon) : réserv
 ajEv(2,['09h00','☕ Café, en option : Onibus Coffee à Nakameguro, à l\'ouverture (9h d\'habitude, horaire du Nouvel An à vérifier), avant d\'aller voir l\'Empereur','op','Onibus Coffee Nakameguro',ONI,'Fiche']);
 JP['Imperial Palace Seimon Gate']=['皇居 正門（二重橋）','東京都千代田区千代田1-1'];
 {const e=J[2][5].find(x=>/^Palais impérial/.test(x[1]));if(e){const k=J[2][5].indexOf(e);J[2][5].splice(k,1);ajEv(2,['10h15','Palais impérial : le salut de l\'Empereur, seulement le 2 janvier. Entrée par la porte Seimon (Nijūbashi), de 9h30 à 14h10, sans gros sac','','Imperial Palace Seimon Gate'])}}
+{const e=J[3][5].find(x=>/^Hōkoku-ji/.test(x[1]));if(e){e[1]='Hōkoku-ji, en option : la forêt de bambous et un matcha. Circulation restreinte de 9h à 17h ce jour-là, c\'est le plus difficile d\'accès : priorité au Grand Bouddha, à Hase-dera et à Enoshima';e[2]='op'}}
 ajEv(4,['16h15','☕ Café, en option : omakase de cafés rares chez Lonich, à Kuramae, à 5 min d\'Asakusa, avant Sensō-ji et la Skytree','op','Lonich Kuramae',LO,'Fiche']);
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
