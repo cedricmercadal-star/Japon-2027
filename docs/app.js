@@ -94,7 +94,7 @@ const TR=[
  'Shinkansen raté : avec un billet réservé, on monte le même jour dans une voiture non réservée d\'un train suivant.','Ueno Station','Yuzawa Grand Hotel'],
 ['gala',6,'La journée de ski','L\'hôtel','Gala Yuzawa','#1e7fd6',[
  ['shink','08h00','Navette ou Shinkansen jusqu\'à Gala','Quelques minutes depuis la gare d\'Echigo-Yuzawa.'],
- ['ski','09h00','Cours privé CANYONS, de 9h à 12h','En anglais, rendez-vous à l\'école de ski.']],
+ ['ski','08h30','Ski à Gala, chacun à son rythme','Vertes et bleues pour se remettre en jambes, les rouges quand ça revient.']],
  'Pas de navette : taxi depuis la gare d\'Echigo-Yuzawa.','Yuzawa Grand Hotel','Gala Yuzawa'],
 ['retour',8,'Le retour','Yuzawa','Narita T2','#3b3f48',[
  ['voit','09h30','Départ de l\'hôtel avant 10h','Taxi jusqu\'à la gare d\'Echigo-Yuzawa, sakés au Ponshukan.'],
