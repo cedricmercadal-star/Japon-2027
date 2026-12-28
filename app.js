@@ -102,9 +102,18 @@ const TR=[
  ['marche','11h40','Déjeuner rapide sans sortir des portiques','Environ 40 min : Station Restaurant The Central, Gransta, au sous-sol. Ou un bento d\'Ekibenya Matsuri à manger à bord.'],
  ['train','12h33','Narita Express 25, voiture verte 6, places 3A et 3B','Arrivée Narita T2 13h23. Réservé et payé (réservation E23738). Billets aux bornes vertes de la gare de Tokyo.'],
  ['avion','14h00','Enregistrement, au plus tard à 15h25','Puis détaxe. Vol TN87 à 18h25.']],
- 'N\'EX raté : le suivant environ 30 min plus tard, ou le Skyliner depuis Ueno ou Nippori.','Tokyo Station','Narita Airport Terminal 2']];
+ 'N\'EX raté : le suivant environ 30 min plus tard, ou le Skyliner depuis Ueno ou Nippori.','Tokyo Station','Narita Airport Terminal 2'],
+['marche',null,'Le vieux Tokyo à pied','Asakusa','Yanaka','#6b5b3e',[
+ ['marche','08h00','Sensō-ji avant la foule','Bondé du 1er au 3 pour le Nouvel An.'],
+ ['marche','','Le centre d\'information d\'Asakusa de Kengo Kuma','Face à Kaminarimon : terrasse gratuite au 8e.'],
+ ['marche','','Kappabashi, la rue des ustensiles et des couteaux','Si les boutiques ont rouvert.'],
+ ['metro','','Métro Ginza d\'Asakusa à Ueno','5 min.'],
+ ['marche','','À l\'entrée du parc d\'Ueno','Le musée d\'Art occidental de Le Corbusier et le Tokyo Bunka Kaikan de Kunio Maekawa.'],
+ ['marche','','Au Musée national, la galerie des trésors du Hōryū-ji de Yoshio Taniguchi','Le plus beau bâtiment du parcours (musée fermé le lundi).'],
+ ['marche','','Fin à Yanaka','Le cimetière, SCAI The Bathhouse (anciens bains devenus galerie d\'art), Yanaka Ginza.']],
+ 'À vérifier avant : boutiques de Kappabashi et de Yanaka Ginza souvent fermées les premiers jours de janvier, Musée national rouvert en principe le 2. On saute Ameyoko et l\'étang Shinobazu.','Senso-ji','Yanaka Ginza','walking']];
 const trDe=i=>TR.filter(t=>t[1]===i);
-const dir=(o,d)=>'https://www.google.com/maps/dir/?api=1&travelmode=transit&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d);
+const dir=(o,d,m)=>'https://www.google.com/maps/dir/?api=1&travelmode='+(m||'transit')+'&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d);
 
 /* ---------- boutons communs ---------- */
 const bMaps=q=>q?`<a class="mini" href="${esc(M(q))}" target="_blank" rel="noopener">${svg(ICO.pin)}Maps</a>`:'';
@@ -150,10 +159,10 @@ $('auj').addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-
  if(b.dataset.go)montre(b.dataset.go);else if(b.dataset.jj)allerJour(+b.dataset.jj)});
 
 /* ---------- Trajets ---------- */
-$('trl').innerHTML=TR.map(r=>`<article class="tr" id="tr-${r[0]}" style="--c:${r[5]}"><header><span>${esc(J[r[1]][1])}</span><h3>${esc(r[2])}</h3><div class="od">${esc(r[3])} <i>→</i> ${esc(r[4])}</div></header>
- <ol class="et">${r[6].map(s=>`<li><span class="ic ${s[0]}">${svg(ICO[s[0]])}</span><div><b><time>${esc(s[1])}</time>${esc(s[2])}</b><p>${s[3]}</p></div></li>`).join('')}</ol>
+$('trl').innerHTML=TR.map(r=>`<article class="tr" id="tr-${r[0]}" style="--c:${r[5]}"><header><span>${esc(r[1]==null?'Option marche, sans date · 7 à 8 km, une journée':J[r[1]][1])}</span><h3>${esc(r[2])}</h3><div class="od">${esc(r[3])} <i>→</i> ${esc(r[4])}</div></header>
+ <ol class="et">${r[6].map(s=>`<li><span class="ic ${s[0]}">${svg(ICO[s[0]])}</span><div><b>${s[1]?`<time>${esc(s[1])}</time>`:''}${esc(s[2])}</b><p>${s[3]}</p></div></li>`).join('')}</ol>
  <div class="b"><b>Plan B</b>${esc(r[7])}</div>
- <div class="acts" data-imp-noprint><a class="mini res" href="${esc(dir(r[8],r[9]))}" target="_blank" rel="noopener">${svg(ICO.pin)}Itinéraire dans Maps</a>${bJP(r[9])}</div></article>`).join('');
+ <div class="acts" data-imp-noprint><a class="mini res" href="${esc(dir(r[8],r[9],r[10]))}" target="_blank" rel="noopener">${svg(ICO.pin)}Itinéraire dans Maps</a>${bJP(r[9])}</div></article>`).join('');
 const allerTrajet=id=>{montre('trajets');const el=$('tr-'+id);if(!el)return;document.querySelectorAll('.tr').forEach(x=>x.classList.toggle('vu',x===el));el.scrollIntoView({block:'start'})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tr]');if(b){e.preventDefault();allerTrajet(b.dataset.tr)}});
 
