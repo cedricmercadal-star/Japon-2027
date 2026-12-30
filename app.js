@@ -84,14 +84,16 @@ const TR=[
  ['marche','06h50','Le grand torii, à la sortie de la gare','Le sanctuaire est à 10 min de marche dans la forêt.'],
  ['metro','09h15','Vers le Palais impérial','Ligne Chiyoda de Meiji-jingumae à Kasumigaseki, puis la porte Sakuradamon à pied. File dès 9h, salut de l\'Empereur à 10h10.']],
  'Trop de monde à Sakuradamon : suivre les agents, l\'entrée se fait par vagues.','Meguro Station','Meiji Jingu'],
-['kamakura',3,'Kamakura et Enoshima','Meguro','Kamakura','#0b6e5a',[
+['kamakura',3,'Kamakura et Enoshima','Meguro','Kita-Kamakura','#0b6e5a',[
  ['metro','07h45','Yamanote, 2 arrêts jusqu\'à Ōsaki','Gotanda, Ōsaki.'],
- ['train','08h00','Train direct Ōsaki → Kamakura','Environ une heure, avec la Suica.'],
- ['train','10h00','Enoden jusqu\'à Hase','Le petit train vert, quelques minutes. Le grand Bouddha à pied.'],
- ['train','14h00','Enoden le long de la mer jusqu\'à Enoshima','Puis le pont à pied jusqu\'à l\'île.'],
+ ['train','08h00','Train direct Ōsaki → Kita-Kamakura','Ligne Yokosuka ou Shōnan-Shinjuku, environ 55 min, avec la Suica. Descendre une station avant Kamakura.'],
+ ['marche','09h00','Engaku-ji, puis Kencho-ji','Engaku-ji juste en face de la gare, Kencho-ji à 15 min à pied. Hōkoku-ji en option, à la place de Kencho-ji.'],
+ ['marche','11h00','Descente à pied vers Tsurugaoka Hachimangu et Komachi-dōri','Noir de monde le 3 : on passe sans s\'attarder, déjeuner sur le pouce, puis gare de Kamakura.'],
+ ['train','13h00','Enoden jusqu\'à Hase','Le petit train vert, quelques minutes. Le grand Bouddha puis Hase-dera.'],
+ ['train','15h15','Enoden le long de la mer jusqu\'à Enoshima','Arrêt photo à Kamakura-Kōkō-mae, le passage à niveau face à l\'océan.'],
  ['marche','16h00','La plage de Katase-Nishihama, avant le coucher du soleil','À gauche du pont d\'Enoshima en revenant vers la côte. Soleil couché vers 16h40, derrière le Fuji par temps clair.'],
  ['train','16h50','Retour vers Ebisu','Odakyu de Katase-Enoshima jusqu\'à Fujisawa, puis ligne Shōnan-Shinjuku directe jusqu\'à Ebisu, environ 1h15. Arrivée vers 18h05.']],
- 'Train raté : la ligne Odakyū va aussi de Katase-Enoshima à Shinjuku, puis Yamanote.','Meguro Station','Kotoku-in Kamakura'],
+ 'Train raté : la ligne Odakyū va aussi de Katase-Enoshima à Shinjuku, puis Yamanote.','Meguro Station','Kita-Kamakura Station'],
 ['yuzawa',5,'La montée au ski','Meguro','Echigo-Yuzawa','#0b2f7a',[
  ['metro','08h00','Yamanote jusqu\'à Ueno, avec les valises','Environ 30 min par Shinagawa et Tokyo.'],
  ['marche','08h40','Valises à la consigne de la gare d\'Ueno','Puis le Musée national, 10 min à pied par le parc.'],
