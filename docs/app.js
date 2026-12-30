@@ -35,6 +35,12 @@ JP['Imperial Palace Seimon Gate']=['皇居 正門（二重橋）','東京都千�
 {const e=J[3][5].find(x=>/^Le grand dîner/.test(x[1]));if(e)e[1]=e[1].replace(/, Tenku Yakiniku Seiyuzan \(Shiodome, 25 min\) ou Koubai \([^)]*\)/,' ou Tenku Yakiniku Seiyuzan (Shiodome, 25 min)');
  const k=A.findIndex(a=>a[1]==='Koubai');if(k>=0)A.splice(k,1);
  TA.forEach(g=>g[3].forEach(x=>{x[1]=String(x[1]).replace(', Tenku Yakiniku Seiyuzan ou Koubai',' ou Tenku Yakiniku Seiyuzan')}));}
+/* ---------- Dîner du 3 : grand dîner abandonné, dîner libre dans les petits quartiers (30/12) ---------- */
+{const d=J[3],l=d[5];if(l.some(x=>/^Le grand dîner/.test(x[1]))){
+ d[2]=d[2].replace(', le grand dîner',', les petits quartiers');
+ for(let k=l.length-1;k>=0;k--)if(l[k][0]==='19h45')l.splice(k,1);
+ ajEv(3,['19h45','Dîner libre dans les petits quartiers, sans réservation : Ebisu Yokochō, l\'allée de petits comptoirs à une station de l\'appartement, ou Omoide Yokochō à Shinjuku','','Ebisu Yokocho']);
+ TA.forEach(g=>{g[3]=g[3].filter(x=>!/grand dîner du 3/.test(x[0]))});}}
 ajEv(4,['16h15','☕ Café, en option : omakase de cafés rares chez Lonich, à Kuramae, à 5 min d\'Asakusa, avant Sensō-ji et la Skytree','op','Lonich Kuramae',LO,'Fiche']);
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
