@@ -45,6 +45,8 @@ JP['Imperial Palace Seimon Gate']=['皇居 正門（二重橋）','東京都千�
 {const l=J[1][5],n=l.find(x=>x[0]==='17h19'),b=l.find(x=>x[0]==='18h50'&&/parcours bleu/.test(x[1]));
  if(n&&!/takky/i.test(n[1]))n[1]+='. Valises avec vous : espaces à bagages à bord, pas de livraison (takkyūbin), elle n\'arriverait que le lendemain';
  if(b&&!/escaliers sans ascenseur/.test(b[1]))b[1]+=' Avec les valises, prendre ce parcours bleu : le rouge a des escaliers sans ascenseur.';}
+/* ---------- Calligraphie à Shinjuku, en option (31/12) ---------- */
+if(!A.some(x=>/alligraphie/.test(x[1])))A.push(['À voir','Atelier de calligraphie','Expérience Airbnb vue par Cédric, une à deux heures. Rien de réservé : à prendre sur Airbnb si un créneau libre se présente','Shinjuku','Shinjuku Station','Sans date, en option','','','op']);
 ajEv(4,['16h15','☕ Café, en option : omakase de cafés rares chez Lonich, à Kuramae, à 5 min d\'Asakusa, avant Sensō-ji et la Skytree','op','Lonich Kuramae',LO,'Fiche']);
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
