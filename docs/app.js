@@ -41,6 +41,10 @@ JP['Imperial Palace Seimon Gate']=['皇居 正門（二重橋）','東京都千�
  for(let k=l.length-1;k>=0;k--)if(l[k][0]==='19h45')l.splice(k,1);
  ajEv(3,['19h45','Dîner libre dans les petits quartiers, sans réservation : Ebisu Yokochō, l\'allée de petits comptoirs à une station de l\'appartement, ou Omoide Yokochō à Shinjuku','','Ebisu Yokocho']);
  TA.forEach(g=>{g[3]=g[3].filter(x=>!/grand dîner du 3/.test(x[0]))});}}
+/* ---------- Valises à l'arrivée du 1er (31/12) ---------- */
+{const l=J[1][5],n=l.find(x=>x[0]==='17h19'),b=l.find(x=>x[0]==='18h50'&&/parcours bleu/.test(x[1]));
+ if(n&&!/takky/i.test(n[1]))n[1]+='. Valises avec vous : espaces à bagages à bord, pas de livraison (takkyūbin), elle n\'arriverait que le lendemain';
+ if(b&&!/escaliers sans ascenseur/.test(b[1]))b[1]+=' Avec les valises, prendre ce parcours bleu : le rouge a des escaliers sans ascenseur.';}
 ajEv(4,['16h15','☕ Café, en option : omakase de cafés rares chez Lonich, à Kuramae, à 5 min d\'Asakusa, avant Sensō-ji et la Skytree','op','Lonich Kuramae',LO,'Fiche']);
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
@@ -75,9 +79,9 @@ const TR=[
 ['narita',1,'L\'arrivée','Narita T2','Meguro','#c8102e',[
  ['avion','15h20','Atterrissage au terminal 2','Immigration, bagages, douane : compter environ une heure. Activer les données de l\'eSIM.'],
  ['marche','16h45','Descendre à la gare JR, au sous-sol','<span class="kj">空港第2ビル駅</span>. Billets N\'EX aux bornes vertes avec le QR code de la réservation, Welcome Suica au distributeur rouge.'],
- ['train','17h19','Narita Express, voiture verte','Jusqu\'à Shinagawa, arrivée 18h27. Le numéro de voiture et de place est sur le billet.'],
+ ['train','17h19','Narita Express, voiture verte','Jusqu\'à Shinagawa, arrivée 18h27. Le numéro de voiture et de place est sur le billet. Valises avec vous : espaces à bagages à bord, pas besoin de livraison.'],
  ['metro','18h35','Yamanote, 3 arrêts jusqu\'à Meguro','Ligne vert clair, avec la Suica : Ōsaki, Gotanda, Meguro.'],
- ['hotel','19h00','L\'appartement','2 min au sud de la gare de Meguro. Adresse exacte et clés dans la messagerie Airbnb.']],
+ ['hotel','19h00','L\'appartement','2 min au sud de la gare de Meguro. Avec les valises, parcours bleu de l\'hôte : le rouge a des escaliers sans ascenseur.']],
  'N\'EX raté : demander au guichet JR une place dans le suivant, environ toutes les 30 min. Ou taxi avec l\'appli GO.','Narita Airport Terminal 2','Meguro Station'],
 ['meiji',2,'Le sanctuaire Meiji','Meguro','Harajuku','#c8102e',[
  ['metro','06h30','Yamanote, 3 arrêts jusqu\'à Harajuku','Direction Shibuya et Shinjuku : Ebisu, Shibuya, Harajuku.'],
