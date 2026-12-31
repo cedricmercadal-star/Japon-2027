@@ -89,9 +89,10 @@ const TR=[
  ['train','08h00','Train direct Ōsaki → Kita-Kamakura','Ligne Yokosuka ou Shōnan-Shinjuku, environ 55 min, avec la Suica. Descendre une station avant Kamakura.'],
  ['marche','09h00','Engaku-ji, puis Kencho-ji','Engaku-ji juste en face de la gare, Kencho-ji à 15 min à pied. Hōkoku-ji en option, à la place de Kencho-ji.'],
  ['marche','11h00','Descente à pied vers Tsurugaoka Hachimangu et Komachi-dōri','Noir de monde le 3 : on passe sans s\'attarder, déjeuner sur le pouce, puis gare de Kamakura.'],
- ['train','13h00','Enoden jusqu\'à Hase','Le petit train vert, quelques minutes. Le grand Bouddha puis Hase-dera.'],
- ['train','15h15','Enoden le long de la mer jusqu\'à Enoshima','Arrêt photo à Kamakura-Kōkō-mae, le passage à niveau face à l\'océan.'],
- ['marche','16h00','La plage de Katase-Nishihama, avant le coucher du soleil','À gauche du pont d\'Enoshima en revenant vers la côte. Soleil couché vers 16h40, derrière le Fuji par temps clair.'],
+ ['train','13h00','Enoden jusqu\'à Hase','Le petit train vert, quelques minutes. Le grand Bouddha, environ 40 min sur place. Hase-dera en option, à 5 min à pied.'],
+ ['train','14h00','Enoden le long de la mer jusqu\'à Enoshima','Arrêt photo à Kamakura-Kōkō-mae, le passage à niveau face à l\'océan.'],
+ ['marche','14h45','L\'île d\'Enoshima','Le pont à pied, la rue commerçante, le sanctuaire, puis le jardin Samuel Cocking et la tour Sea Candle. Les escalators Escar (payants) évitent la montée.'],
+ ['marche','16h20','La plage de Katase-Nishihama, au pied du pont','Coucher du soleil vers 16h40, derrière le Fuji par temps clair.'],
  ['train','16h50','Retour vers Ebisu','Odakyu de Katase-Enoshima jusqu\'à Fujisawa, puis ligne Shōnan-Shinjuku directe jusqu\'à Ebisu, environ 1h15. Arrivée vers 18h05.']],
  'Train raté : la ligne Odakyū va aussi de Katase-Enoshima à Shinjuku, puis Yamanote.','Meguro Station','Kita-Kamakura Station'],
 ['yuzawa',5,'La montée au ski','Meguro','Echigo-Yuzawa','#0b2f7a',[
